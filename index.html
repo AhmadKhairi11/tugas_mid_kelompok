@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>LOKALA | Pakaian lokal untuk sehari-hari</title>
+    <meta
+      name="description"
+      content="Toko baju lokal: kaos, kemeja, hoodie, jaket, dan celana dengan bahan nyaman dan potongan rapi."
+    />
+  </head>
+  <body>
+    <template id="tpl-home">
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="dot"></span>Koleksi Harian · Edisi 2026</span>
+            <h1>
+              Pakaian lokal, dibuat untuk <em>dipakai tiap hari.</em>
+            </h1>
+            <p>
+              Kaos, kemeja, hoodie, jaket, dan celana dengan bahan nyaman dan
+              potongan rapi. Dirancang untuk menemani aktivitas dari pagi hingga malam.
+            </p>
+            <div class="btns">
+              <a class="btn" href="#/semua">
+                Belanja sekarang
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn out" href="#/kategori/hoodie">Lihat hoodie</a>
+            </div>
+            <div class="hero-meta">
+              <div><b>Cotton 24s</b><span>Adem &amp; lembut</span></div>
+              <div><b>Potongan Rapi</b><span>Siap pakai harian</span></div>
+              <div><b>Gratis Ongkir</b><span>Min. belanja Rp 500rb</span></div>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img
+              src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=900&q=85"
+              alt="Model memakai koleksi terbaru LOKALA"
+            />
+            <div class="hero-tag">
+              <span>Lookbook 01</span>
+              <strong>Essential Daily Wear</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec fade">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-kicker">Kategori Pilihan</span>
+              <h2>Belanja per kategori</h2>
+            </div>
+            <a class="sec-link" href="#/semua">Lihat semua produk &rarr;</a>
+          </div>
+          <div class="cats" id="kategori"></div>
+        </div>
+      </section>
+
+      <section class="sec fade" style="padding-top: 8px">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-kicker">Terbaru</span>
+              <h2>Baru masuk</h2>
+            </div>
+            <a class="sec-link" href="#/semua">Jelajahi koleksi &rarr;</a>
+          </div>
+          <div class="grid" id="terbaru"></div>
+        </div>
+      </section>
+
+      <section class="promo fade">
+        <div class="wrap promo-inner">
+          <span class="sec-kicker light">Penawaran Khusus</span>
+          <h2>Diskon 10% untuk <em>pesanan pertama</em></h2>
+          <p>
+            Masukkan kode
+            <button type="button" class="code-pill" id="copy-promo" title="Salin kode voucher">
+              <code>DISKON10</code>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+            di halaman keranjang.
+          </p>
+          <a class="btn btn-light" href="#/semua">Pilih produk sekarang</a>
+        </div>
+      </section>
+
+      <section class="sec" id="produk">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="sec-kicker">Katalog Lengkap</span>
+              <h2>Semua produk</h2>
+            </div>
+            <span class="count" id="count"></span>
+          </div>
+          <div class="filters">
+            <div class="filter-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input
+                id="f-q"
+                type="search"
+                placeholder="Cari nama produk..."
+                aria-label="Cari nama produk"
+              />
+            </div>
+            <select id="f-kat" aria-label="Kategori"></select>
+            <select id="f-harga" aria-label="Rentang harga">
+              <option value="">Semua harga</option>
+              <option value="0-200000">Di bawah Rp 200.000</option>
+              <option value="200000-300000">Rp 200.000 – 300.000</option>
+              <option value="300000-99999999">Di atas Rp 300.000</option>
+            </select>
+            <select id="f-ukuran" aria-label="Ukuran">
+              <option value="">Semua ukuran</option>
+              <option>S</option>
+              <option>M</option>
+              <option>L</option>
+              <option>XL</option>
+              <option>XXL</option>
+            </select>
+            <select id="f-sort" aria-label="Urutkan">
+              <option value="baru">Terbaru</option>
+              <option value="murah">Termurah</option>
+              <option value="mahal">Termahal</option>
+            </select>
+          </div>
+          <div class="grid" id="grid"></div>
+        </div>
+      </section>
+    </template>
+    <main id="app"></main>
+    <script src="script.js"></script>
+  </body>
+</html>
